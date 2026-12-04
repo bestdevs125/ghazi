@@ -12,7 +12,7 @@
         }
 
         body {
-            background-color: #ffe0e6; /* Soft Romantic Pink */
+            background-color: #0a0a0a;
             height: 100vh;
             display: flex;
             justify-content: center;
@@ -122,8 +122,8 @@
 
         .image-box {
             overflow: hidden;
-            background-size: cover;
-            background-position: center;
+            background: rgba(255, 224, 230, 0.12);
+            backdrop-filter: blur(4px);
             transition: all 0.5s ease;
         }
 
@@ -191,8 +191,10 @@
 </head>
 <body class="back-row-toggle">
 
-    <!-- Full Screen Video with Error Check -->
-    <video id="bg-video" src="lips.mp4" autoplay loop muted playsinline onerror="handleVideoError(this)"></video>
+    <!-- Full Screen Video -->
+    <video id="bg-video" autoplay loop muted playsinline preload="auto">
+        <source src="lips.mp4" type="video/mp4">
+    </video>
 
     <div class="rain front-row"></div>
     <div class="rain back-row"></div>
@@ -201,34 +203,30 @@
         <button class="enter-btn" onclick="startSurprise()">Enter The Eyes Dark Room❤️</button>
     </div>
 
-    <audio id="bg-music" loop>
+    <audio id="bg-music" loop preload="auto">
         <source src="Neelaa.mp3" type="audio/mpeg">
     </audio>
 
     <div class="main-container" id="main-content">
         <div class="gallery-wrapper">
-            <div class="image-box side-img left-img" style="background-image: url('monk1.jpeg');"></div>
-            <div class="image-box parent-img" style="background-image: url('monk.jpeg');"></div>
-            <div class="image-box side-img right-img" style="background-image: url('monk1.jpeg');"></div>
+            <div class="image-box side-img left-img"></div>
+            <div class="image-box parent-img"></div>
+            <div class="image-box side-img right-img"></div>
         </div>
     </div>
 
     <script>
-        function handleVideoError(videoElement) {
-            let code = videoElement.error ? videoElement.error.code : 'Unknown';
-            let msg = "ভিডিও চলতে সমস্যা হচ্ছে (Error Code: " + code + ")\n";
-            if (code === 4) {
-                msg += "কারণ: 'lips.mp4' ফাইলটি এই ফোল্ডারে পাওয়া যাচ্ছে না অথবা ভিডিওর ফরম্যাট ব্রাউজার সাপোর্ট করছে না।";
-            }
-            alert(msg);
-        }
-
         function startSurprise() {
             const music = document.getElementById('bg-music');
-            music.play().catch(error => console.log("Audio play failed:", error));
+            if (music) {
+                music.play().catch(error => console.log("Audio play failed:", error));
+            }
 
             const video = document.getElementById('bg-video');
-            video.play().catch(error => console.log("Video play failed:", error));
+            if (video) {
+                video.muted = true;
+                video.play().catch(error => console.log("Video play failed:", error));
+            }
 
             const welcome = document.getElementById('welcome-screen');
             welcome.style.opacity = '0';
