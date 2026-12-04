@@ -133,4 +133,136 @@
             border-radius: 20px;
             border: 3px solid #fff;
             animation: neonGlow 1.5s infinite alternate ease-in-out;
-            z-index: 2
+            z-index: 2;
+        }
+
+        .side-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            animation: sideNeonGlow 2s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .left-img {
+            animation-delay: 0.5s;
+        }
+
+        .rain {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .rain.back-row {
+            display: none;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        body.back-row-toggle .rain.back-row {
+            display: block;
+        }
+
+        .drop {
+            position: absolute;
+            bottom: 100%;
+            width: 15px;
+            height: 120px;
+            animation: drop 0.5s linear infinite;
+        }
+
+        @keyframes drop {
+            0% { transform: translateY(0vh); }
+            100% { transform: translateY(105vh); }
+        }
+
+        .stem {
+            width: 1.5px;
+            height: 60%;
+            margin-left: 7px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 0, 127, 0.35));
+        }
+    </style>
+</head>
+<body class="back-row-toggle">
+
+    <!-- Full Screen Video with Error Check -->
+    <video id="bg-video" src="lips.mp4" autoplay loop muted playsinline onerror="handleVideoError(this)"></video>
+
+    <div class="rain front-row"></div>
+    <div class="rain back-row"></div>
+
+    <div id="welcome-screen">
+        <button class="enter-btn" onclick="startSurprise()">Enter The Eyes Dark Room❤️</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="Neelaa.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-container" id="main-content">
+        <div class="gallery-wrapper">
+            <div class="image-box side-img left-img" style="background-image: url('monk1.jpeg');"></div>
+            <div class="image-box parent-img" style="background-image: url('monk.jpeg');"></div>
+            <div class="image-box side-img right-img" style="background-image: url('monk1.jpeg');"></div>
+        </div>
+    </div>
+
+    <script>
+        function handleVideoError(videoElement) {
+            let code = videoElement.error ? videoElement.error.code : 'Unknown';
+            let msg = "ভিডিও চলতে সমস্যা হচ্ছে (Error Code: " + code + ")\n";
+            if (code === 4) {
+                msg += "কারণ: 'lips.mp4' ফাইলটি এই ফোল্ডারে পাওয়া যাচ্ছে না অথবা ভিডিওর ফরম্যাট ব্রাউজার সাপোর্ট করছে না।";
+            }
+            alert(msg);
+        }
+
+        function startSurprise() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => console.log("Audio play failed:", error));
+
+            const video = document.getElementById('bg-video');
+            video.play().catch(error => console.log("Video play failed:", error));
+
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+            }, 1000);
+
+            const mainContent = document.getElementById('main-content');
+            mainContent.style.display = 'flex';
+            setTimeout(() => {
+                mainContent.style.opacity = '1';
+            }, 100);
+        }
+
+        var makeItRain = function() {
+            document.querySelectorAll('.rain').forEach(el => el.innerHTML = '');
+            var increment = 0;
+            var drops = "";
+            var backDrops = "";
+
+            while (increment < 100) {
+                var randoHund = (Math.floor(Math.random() * (98 - 1 + 1) + 1));
+                var randoFivo = (Math.floor(Math.random() * (5 - 2 + 1) + 2));
+                increment += randoFivo;
+                
+                drops += '<div class="drop" style="left: ' + increment + '%; bottom: ' + (randoFivo + randoFivo - 1 + 100) + '%; animation-delay: 0.' + randoHund + 's; animation-duration: 0.6' + randoHund + 's;"><div class="stem"></div></div>';
+                backDrops += '<div class="drop" style="right: ' + increment + '%; bottom: ' + (randoFivo + randoFivo - 1 + 100) + '%; animation-delay: 0.' + randoHund + 's; animation-duration: 0.6' + randoHund + 's;"><div class="stem"></div></div>';
+            }
+
+            document.querySelector('.rain.front-row').innerHTML = drops;
+            document.querySelector('.rain.back-row').innerHTML = backDrops;
+        }
+
+        makeItRain();
+    </script>
+</body>
+</html>
